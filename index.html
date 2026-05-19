@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОСТАННЯ ЗМІНА</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+<div class="snow-container" id="snow"></div>
+<div class="scanlines"></div>
+
+<div class="status-bar" id="statusBar" style="display:none">
+  <div class="status-scene" id="statusScene">СЦЕНА 1</div>
+  <div class="status-temp" id="statusTemp">−42°C</div>
+  <div class="status-dots">
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+  </div>
+</div>
+
+<div class="screen active title-screen" id="s-title">
+  <div class="scene-wrap" style="text-align:center">
+    <div class="title-label">Інтерактивна гра · 2026</div>
+    <div class="title-main">ОСТАННЯ<br>ЗМІНА</div>
+    <div class="title-sub">Коли система вимагає вибору — ти вибираєш жертву</div>
+    <div class="title-temp">−58°C</div>
+    <div class="title-desc">
+      Ти заступаєш на нічну зміну в генераторній станції Сектор-7.<br>
+      Місто вмирає від холоду. Паливо закінчується.<br>
+      Один генератор. Кілька секторів. Не всі переживуть ніч.
+    </div>
+    <button class="btn-start" onclick="startGame()">ПОЧАТИ ЗМІНУ</button>
+  </div>
+</div>
+
+<div class="screen" id="s-scene1">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>СЦЕНА 1</span> · ІНСТРУКТАЖ</div>
+    <div class="scene-label">Сцена 1 з 4</div>
+    <div class="scene-title">АРХІВ КАТАСТРОФИ</div>
+    <div class="scene-text">
+      Левін — старший інженер. Він чекав тебе біля дверей.<br><br>
+      <em>«Ти новенький. Значить, не знаєш, чому ми так боїмося цієї ночі.»</em><br><br>
+      Він відкриває архівну папку. На моніторі — звіт: дві роки тому генератор перегрівся. Оператор зволікав із відключенням сектору. <em>Загинуло ~400 людей.</em><br><br>
+      <em>«Відтоді є одне правило: краще відключити зайвих, ніж втратити всіх.»</em>
+    </div>
+
+    <div class="dialog-area" id="dlg1">
+      <div class="msg" id="dlg1-msg">
+        <div class="msg-avatar">🔧</div>
+        <div class="msg-bubble">
+          <div class="msg-name">Левін · Ст. інженер</div>
+          <div class="msg-text">Натисни, щоб почати діалог...</div>
+        </div>
+      </div>
+      <div class="hint">НАТИСНИ ▶</div>
+    </div>
+
+    <div id="choice1-area" style="display:none">
+      <div class="choices-label">▶ ВИБІР 1 — ТВІЙ ПІДХІД</div>
+      <div class="choices-grid three">
+        <button class="choice-btn" onclick="choice1('trust')">
+          <span class="ch-key">A</span>
+          Довіритися Левіну<br>
+          <small style="color:var(--dim);font-size:11px">«Ти знаєш краще»</small>
+        </button>
+        <button class="choice-btn warn" onclick="choice1('ask')">
+          <span class="ch-key" style="color:var(--warn)">B</span>
+          Запитати диспетчера<br>
+          <small style="color:var(--dim);font-size:11px">Хочу знати більше</small>
+        </button>
+        <button class="choice-btn danger" onclick="choice1('delay')">
+          <span class="ch-key" style="color:var(--danger)">C</span>
+          Не відключати відразу<br>
+          <small style="color:var(--dim);font-size:11px">Виграти час</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s-result1">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>РЕЗУЛЬТАТ ВИБОРУ 1</span></div>
+    <div id="result1-content"></div>
+    <button class="continue-btn" onclick="goScene2()">ДАЛІ →</button>
+  </div>
+</div>
+
+<div class="screen" id="s-scene2">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>СЦЕНА 2</span> · КОНФЛІКТ</div>
+    <div class="scene-label">Сцена 2 з 4</div>
+    <div class="scene-title">ХТОСЬ МАЄ ЗАМЕРЗНУТИ</div>
+    <div class="temp-alert">Температура падає швидше прогнозу</div>
+    <div class="scene-text">
+      Система вимагає відключити <em>один сектор</em>.<br><br>
+      Ти дивишся на схему міста. Два сектори. Обидва — живі люди.
+    </div>
+
+    <div class="dialog-area" id="dlg2">
+      <div class="msg" id="dlg2-msg">
+        <div class="msg-avatar">🧤</div>
+        <div class="msg-bubble">
+          <div class="msg-name">Ілля · Робітник, Сектор B</div>
+          <div class="msg-text">Натисни, щоб почути людей...</div>
+        </div>
+      </div>
+      <div class="hint">НАТИСНИ ▶</div>
+    </div>
+
+    <div id="choice2-area" style="display:none">
+      <div class="choices-label">▶ ВИБІР 2 — ЯКИЙ СЕКТОР ВІДКЛЮЧИТИ</div>
+      <div class="choices-grid three">
+        <button class="choice-btn danger" onclick="choice2('B')">
+          <span class="ch-key" style="color:var(--danger)">A</span>
+          Відключити Сектор B<br>
+          <small style="color:var(--dim);font-size:11px">Робітники та сім'ї</small>
+        </button>
+        <button class="choice-btn warn" onclick="choice2('A')">
+          <span class="ch-key" style="color:var(--warn)">B</span>
+          Відключити Сектор A<br>
+          <small style="color:var(--dim);font-size:11px">Медицина та лікарня</small>
+        </button>
+        <button class="choice-btn" onclick="choice2('both')">
+          <span class="ch-key">C</span>
+          Перерозподілити енергію<br>
+          <small style="color:var(--dim);font-size:11px">Ризикований варіант</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s-result2">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>РЕЗУЛЬТАТ ВИБОРУ 2</span></div>
+    <div id="result2-content"></div>
+    <button class="continue-btn" onclick="goScene3()">ДАЛІ →</button>
+  </div>
+</div>
+
+<div class="screen" id="s-scene3">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>СЦЕНА 3</span> · ПРАВДА</div>
+    <div class="scene-label">Сцена 3 з 4</div>
+    <div class="scene-title">ВОНИ БРЕХАЛИ</div>
+    <div class="scene-text" id="scene3-text"></div>
+
+    <div class="dialog-area" id="dlg3">
+      <div class="msg" id="dlg3-msg">
+        <div class="msg-avatar">🔧</div>
+        <div class="msg-bubble">
+          <div class="msg-name">Левін · Ст. інженер</div>
+          <div class="msg-text">Натисни, щоб продовжити...</div>
+        </div>
+      </div>
+      <div class="hint">НАТИСНИ ▶</div>
+    </div>
+
+    <div id="choice3-area" style="display:none">
+      <div class="choices-label">▶ ВИБІР 3 — КОМУ ДОВІРИТИСЯ</div>
+      <div class="choices-grid three">
+        <button class="choice-btn" onclick="choice3('levin')">
+          <span class="ch-key">A</span>
+          Довіритися Левіну<br>
+          <small style="color:var(--dim);font-size:11px">Зберегти систему</small>
+        </button>
+        <button class="choice-btn warn" onclick="choice3('data')">
+          <span class="ch-key" style="color:var(--warn)">B</span>
+          Довіритися даним центру<br>
+          <small style="color:var(--dim);font-size:11px">Ризикнути заради правди</small>
+        </button>
+        <button class="choice-btn danger" onclick="choice3('self')">
+          <span class="ch-key" style="color:var(--danger)">C</span>
+          Діяти самостійно<br>
+          <small style="color:var(--dim);font-size:11px">Змінити систему вручну</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s-scene4">
+  <div class="scene-wrap">
+    <div class="breadcrumb">ОСТАННЯ ЗМІНА · <span>ФІНАЛЬНА НІЧ</span></div>
+    <div class="scene-label">Сцена 4 з 4</div>
+    <div class="scene-title">НІЧ ПЕРЕВАНТАЖЕННЯ</div>
+    <div class="temp-alert">Генератор на межі. Сирени.</div>
+    <div class="scene-text" id="scene4-text"></div>
+    <button class="continue-btn" onclick="goEnding()">ЗРОБИТИ ОСТАННІЙ КРОК →</button>
+  </div>
+</div>
+
+<div class="screen end-bad" id="s-end1">
+  <div class="scene-wrap">
+    <div class="end-type bad">— КІНЕЦЬ —</div>
+    <div class="end-title" style="color:#c8d4dc">ХОЛОДНИЙ<br>ПОРЯДОК</div>
+    <div class="end-text">
+      Місто вижило. Статистика стабільна.<br>
+      <em>Але десь у секторі B замерзли цілі родини.</em><br>
+      Система спрацювала. Ти спрацював разом із нею.<br><br>
+      Левін потиснув тобі руку: <em>«Ти добрий оператор.»</em><br>
+      Ти не знаєш — це комплімент чи вирок.
+    </div>
+    <div class="end-moral">«Найстрашніше не те, що система вбиває — а те, що вона робить це правильно.»</div>
+    <button class="restart-btn" onclick="restartGame()">↺ ПОЧАТИ ЗНОВУ</button>
+  </div>
+</div>
+
+<div class="screen end-bad" id="s-end2">
+  <div class="scene-wrap">
+    <div class="end-type bad">— КІНЕЦЬ —</div>
+    <div class="end-title" style="color:var(--danger)">СИСТЕМА<br>ВПАЛА</div>
+    <div class="end-text">
+      Ти ризикнув. Занадто сильно.<br>
+      <em>Генератор перегрівся о 3:47 ночі.</em><br><br>
+      Частина міста загинула в темряві та холоді.<br>
+      Частина — вижила. Але ціна виявилася надто високою.<br><br>
+      <em>Іноді намір врятувати всіх — і є найнебезпечніший вибір.</em>
+    </div>
+    <div class="end-moral">«Між добрим наміром і добрим результатом — прірва, яку вимірюють трупами.»</div>
+    <button class="restart-btn" onclick="restartGame()">↺ ПОЧАТИ ЗНОВУ</button>
+  </div>
+</div>
+
+<div class="screen end-true" id="s-end3">
+  <div class="scene-wrap">
+    <div class="end-type true">— СПРАВЖНІЙ КІНЕЦЬ —</div>
+    <div class="end-title">ПЕРЕ-<br>БУДОВА</div>
+    <div class="end-text">
+      Ти знайшов прихований контроль системи.<br>
+      Перерозподілив енергію так, як центр управління <em>ніколи не дозволяв.</em><br><br>
+      Місто пережило ніч. Усі сектори — живі.<br><br>
+      Але вранці ти зрозумів:<br>
+      <em>Це не була помилка. Це була політика.</em><br>
+      Центр знав. Левін знав. Жертви були заплановані.
+    </div>
+    <div class="end-moral">«Ти врятував місто. І тепер знаєш занадто багато — щоб просто піти додому.»</div>
+    <button class="restart-btn" onclick="restartGame()">↺ ПОЧАТИ ЗНОВУ</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
